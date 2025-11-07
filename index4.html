@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>The House of Misal and more....</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      margin: 0;
+      padding: 0;
+      background-color: #fff8f0;
+      color: #333;
+    }
+    header {
+      background-color: #ff7043;
+      color: white;
+      text-align: center;
+      padding: 15px;
+      font-size: 1.5em; /* Reduced size for a more compact header */
+    }
+    main {
+      padding: 20px;
+      max-width: 700px;
+      margin: auto;
+    }
+    h1, h2 {
+      color: #ff7043;
+      margin-bottom: 10px;
+    }
+    h1 {
+      font-weight: bold;
+      font-size: 2em; /* Restaurant name font size */
+      color: #4CAF50; /* Hotel name in green */
+    }
+    h2 {
+      margin-top: 30px;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-bottom: 30px;
+    }
+    th, td {
+      border: 1px solid #ff7043;
+      padding: 10px;
+      text-align: left;
+    }
+    th {
+      background-color: #ffccbc;
+    }
+    .rating {
+      display: flex;
+      flex-direction: row-reverse;
+      justify-content: flex-end;
+      font-size: 2em;
+    }
+    .rating input {
+      display: none;
+    }
+    .rating label {
+      color: #ccc;
+      cursor: pointer;
+    }
+    .rating input:checked ~ label,
+    .rating label:hover,
+    .rating label:hover ~ label {
+      color: #ff7043;
+    }
+    textarea {
+      width: 100%;
+      padding: 10px;
+      margin: 10px 0;
+      resize: vertical;
+    }
+    button {
+      background-color: #ff7043;
+      color: white;
+      border: none;
+      padding: 10px 20px;
+      cursor: pointer;
+      font-size: 1em;
+    }
+    button:hover {
+      background-color: #ff5722;
+    }
+    footer {
+      text-align: center;
+      padding: 10px;
+      font-size: 0.9em;
+      color: #777;
+    }
+    .contact {
+      background-color: #ffe0cc;
+      padding: 20px;
+      border-radius: 10px;
+      margin-top: 40px;
+      text-align: center;
+    }
+    .contact h2 {
+      margin-bottom: 15px;
+    }
+    .contact p {
+      font-size: 1.1em;
+      margin: 8px 0;
+    }
+    .contact img {
+      vertical-align: middle;
+      margin-right: 8px;
+      width: 24px;
+      height: 24px;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>The House of Misal and more....</h1>
+    <p>Delicious homemade meals every weekend! Startup from home with love and flavor.</p>
+  </header>
+  <main>
+
+    <!-- Menu Section -->
+    <h2>Weekend Menu</h2>
+    <table>
+      <tr>
+        <th>Day</th>
+        <th>Dish</th>
+        <th>Description</th>
+      </tr>
+      <tr>
+        <td>Saturday</td>
+        <td>Misal Pav</td>
+        <td>A spicy and flavorful Maharashtrian dish served with soft pav, perfect for a hearty weekend meal.</td>
+      </tr>
+      <tr>
+        <td>Sunday</td>
+        <td>Bread Patties</td>
+        <td>Crispy and delicious bread patties filled with savory vegetables and spices, homemade with love.</td>
+      </tr>
+    </table>
+
+    <!-- Contact Section -->
+    <div class="contact">
+      <h2>Contact Shailaja</h2>
+      <p>Have questions or want to place an order? Reach out directly:</p>
+      <p><a href="tel:+919766214457"><img src="https://img.icons8.com/ios-filled/50/000000/phone.png" alt="phone"> 9766214457</a></p>
+      <p><a href="https://wa.me/919930753956"><img src="https://img.icons8.com/ios-filled/50/25D366/whatsapp.png" alt="whatsapp"> 9930753956</a></p>
+    </div>
+
+    <!-- Rating Section -->
+    <h2>Rate Us</h2>
+    <form id="ratingForm">
+      <div class="rating">
+        <input type="radio" name="stars" id="star5" value="5"><label for="star5">★</label>
+        <input type="radio" name="stars" id="star4" value="4"><label for="star4">★</label>
+        <input type="radio" name="stars" id="star3" value="3"><label for="star3">★</label>
+        <input type="radio" name="stars" id="star2" value="2"><label for="star2">★</label>
+        <input type="radio" name="stars" id="star1" value="1"><label for="star1">★</label>
+      </div>
+      <textarea name="feedback" placeholder="Leave your feedback here..."></textarea>
+      <button type="submit">Submit</button>
+    </form>
+    <p id="thankYou" style="display:none; color:green; font-weight:bold;">Thank you for your feedback!</p>
+
+  </main>
+  <footer>
+    &copy; 2025 The House of Misal and more....
+  </footer>
+
+  <script>
+    const form = document.getElementById('ratingForm');
+    const thankYou = document.getElementById('thankYou');
+
+    form.addEventListener('submit', function(e) {
+      e.preventDefault();
+      const formData = new FormData(form);
+      const rating = formData.get('stars');
+      const feedback = formData.get('feedback');
+
+      // Display thank you message
+      thankYou.style.display = 'block';
+
+      // Log rating and feedback to console (can replace with backend later)
+      console.log('Rating:', rating);
+      console.log('Feedback:', feedback);
+
+      // Reset form
+      form.reset();
+    });
+  </script>
+</body>
+</html>
